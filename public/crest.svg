@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Shield Background -->
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F52BA" />
+      <stop offset="50%" stop-color="#008000" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#996515" />
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4B4B" />
+      <stop offset="100%" stop-color="#B30000" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Supporter (Horse/Stylized) -->
+  <path d="M22 68 C 18 55, 12 40, 24 30 C 27 34, 25 45, 29 55 C 31 58, 29 65, 27 68 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+  <path d="M23 30 C 20 22, 26 18, 30 22 C 28 26, 26 28, 23 30 Z" fill="#CBD5E1"/>
+
+  <!-- Right Supporter (Horse/Stylized) -->
+  <path d="M78 68 C 82 55, 88 40, 76 30 C 73 34, 75 45, 71 55 C 69 58, 71 65, 73 68 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+  <path d="M77 30 C 80 22, 74 18, 70 22 C 72 26, 74 28, 77 30 Z" fill="#CBD5E1"/>
+
+  <!-- Center Shield Base -->
+  <path d="M30 25 L70 25 C70 50, 65 68, 50 78 C35 68, 30 50, 30 25 Z" fill="#102044" stroke="url(#goldGrad)" stroke-width="3" />
+
+  <!-- Shield Quadrants -->
+  <!-- Top Left: Red ground with Crown / Authority -->
+  <path d="M32 27 L50 27 L50 48 L32 48 Z" fill="url(#redGrad)" />
+  <circle cx="41" cy="37" r="4" fill="#FFE066" stroke="#B45309" stroke-width="0.8" />
+  <path d="M37 41 L45 41 L43 43 L39 43 Z" fill="#FFE066" />
+
+  <!-- Top Right: Blue ground with Sun & Wheel (Commerce & Transport) -->
+  <path d="M50 27 L68 27 L68 48 L50 48 Z" fill="#0284C7" />
+  <circle cx="59" cy="37" r="5" fill="#FACC15" />
+  <path d="M59 29 L59 45 M51 37 L67 37 M53 31 L65 43 M53 43 L65 31" stroke="#FACC15" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Bottom Left: Gold ground with Cocoa/Oil Palm (Agriculture) -->
+  <path d="M32 48 L50 48 L50 68 C44 64, 38 58, 32 48 Z" fill="#15803D" />
+  <circle cx="41" cy="56" r="3.5" fill="#FFE066" />
+  <path d="M41 53 Q 44 49 47 52 Q 41 62 41 62" stroke="#FFE066" stroke-width="1.5" fill="none" />
+
+  <!-- Bottom Right: Green ground with Cowries / Elephant Head (Prosperity & Strength) -->
+  <path d="M50 48 L68 48 C62 58, 56 64, 50 68 Z" fill="#EAB308" />
+  <circle cx="58" cy="56" r="4" fill="#FFFFFF" stroke="#CA8A04" stroke-width="0.8"/>
+  <circle cx="58" cy="56" r="1.5" fill="#CA8A04"/>
+
+  <!-- Shield Crest Top (Elephant Head / Crown) -->
+  <path d="M44 24 C44 16, 56 16, 56 24 Z" fill="url(#goldGrad)" stroke="#78350F" stroke-width="0.8" />
+  <circle cx="50" cy="18" r="3" fill="#E83225" />
+
+  <!-- Bottom Ribbon / Banner -->
+  <path d="M18 78 L32 74 L50 81 L68 74 L82 78 L78 84 L65 80 L50 87 L35 80 L22 84 Z" fill="url(#redGrad)" stroke="#FFE066" stroke-width="1"/>
+  <text x="50" y="84" font-family="'Inter', sans-serif" font-size="3.8" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">EJIGBO LCDA</text>
+  
+  <!-- Motto / Decorative Stars -->
+  <circle cx="27" cy="78" r="1" fill="#FFE066" />
+  <circle cx="73" cy="78" r="1" fill="#FFE066" />
+</svg>
