@@ -135,6 +135,7 @@ export default function App() {
             <ChairmanSection
               onOpenChairmanModal={() => setChairmanModalOpen(true)}
               onOpenPillarModal={(pillar) => setPillarModal(pillar)}
+              onExploreLeadership={() => handleNavigate('about-executive')}
             />
 
             {/* DEPARTMENTS SECTION (3x3 Grid) */}

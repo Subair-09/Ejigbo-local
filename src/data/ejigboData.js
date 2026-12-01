@@ -32,10 +32,19 @@ Under our development agenda, we are aggressively driving infrastructural rejuve
 This digital portal is designed to bridge the gap between our council administration and you—our esteemed residents, investors, and visitors. Here, you can access council departments, track ongoing capital projects, report civic issues directly to our rapid response teams, and stay informed on developmental initiatives.
 
 Together, through unity of purpose and civic responsibility, we will build a more developed, peaceful, and prosperous Ejigbo for all.`,
-    viceChairman: "Hon. Yusuf A. Oladipo",
+    viceChairman: "Hon. Mrs. Abimbola Nicholas-Ike",
     secretary: "Mrs. Funmilayo O. Adekunle",
     treasurer: "Hon. Sunday T. Oke",
     chiefOfStaff: "Hon. Abiodun K. Akinpelu"
+  },
+  viceChairman: {
+    name: "Hon. Mrs. Abimbola Nicholas-Ike",
+    title: "Vice Chairman, Ejigbo LCDA",
+    subtitle: "Vice Chairman",
+    image: "/images/vice-chairman.jpg",
+    summary: "Working alongside the Executive Chairman to champion grassroots governance, women and youth empowerment, community welfare, and sustainable development across Ejigbo LCDA.",
+    contact: "vicechairman@ejigbolcda.lagos.gov.ng",
+    phone: "+234 703 123 4567"
   },
   pillars: [
     {

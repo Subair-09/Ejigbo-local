@@ -6,7 +6,7 @@ export default function ExecutiveChairmanView({
   onNavigate,
   onOpenChairmanModal
 }) {
-  const { chairman } = councilInfo;
+  const { chairman, viceChairman } = councilInfo;
   const [selectedOfficial, setSelectedOfficial] = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [leaderSearch, setLeaderSearch] = useState('');
@@ -152,6 +152,58 @@ export default function ExecutiveChairmanView({
               </div>
             </div>
           </div>
+
+          {/* Vice Chairman Executive Profile Card (Same portrait size as Chairman) */}
+          {viceChairman && (
+            <div className="mt-12 pt-12 border-t border-gray-100">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-4 flex justify-center lg:justify-start">
+                  <div className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-[#F4F6FA] group">
+                    <img
+                      src={viceChairman.image}
+                      alt={viceChairman.name}
+                      className="w-full h-[360px] object-cover object-top group-hover:scale-102 transition duration-300"
+                    />
+                    <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-xs border border-gray-100 text-[11px] font-semibold text-[#102044] flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
+                      <span>{viceChairman.subtitle}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <div className="bg-[#F4F6FA] rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-2xs text-left">
+                    <div className="w-10 h-1 bg-[#E83225] rounded-full mb-3" />
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#E83225] mb-1">
+                      Office of the Vice Chairman
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#102044]">
+                      {viceChairman.name}
+                    </h3>
+                    <div className="text-sm font-semibold text-gray-500 mt-0.5 mb-3">
+                      {viceChairman.title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl mb-5">
+                      {viceChairman.summary}
+                    </p>
+                    <button
+                      onClick={() =>
+                        setSelectedOfficial({
+                          ...viceChairman,
+                          category: 'Executive Council',
+                          bio: viceChairman.summary
+                        })
+                      }
+                      className="inline-flex items-center gap-2 bg-[#102044] hover:bg-[#193064] text-white font-semibold text-xs sm:text-sm px-6 py-2.5 rounded-md transition shadow-xs group"
+                    >
+                      <span>View Profile</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

@@ -2,8 +2,12 @@ import React from 'react';
 import { ArrowRight, Users, Target, Handshake, Landmark } from 'lucide-react';
 import { councilInfo } from '../data/ejigboData';
 
-export default function ChairmanSection({ onOpenChairmanModal, onOpenPillarModal }) {
-  const { chairman, pillars } = councilInfo;
+export default function ChairmanSection({
+  onOpenChairmanModal,
+  onOpenPillarModal,
+  onExploreLeadership
+}) {
+  const { chairman, viceChairman, pillars } = councilInfo;
 
   // Icon mapping helper
   const getIcon = (name) => {
@@ -98,6 +102,59 @@ export default function ChairmanSection({ onOpenChairmanModal, onOpenPillarModal
             </div>
           </div>
         </div>
+
+        {/* VICE CHAIRMAN COMPANION SPOTLIGHT (Same portrait size as Chairman) */}
+        {viceChairman && (
+          <div className="mt-10 pt-10 border-t border-gray-100">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Official Vice Chairman Portrait (Same 4-col & h-[320px] sm:h-[350px] size as Chairman) */}
+              <div className="lg:col-span-4 flex justify-center lg:justify-start">
+                <div className="relative group w-full max-w-sm sm:max-w-xs md:max-w-sm">
+                  <div className="overflow-hidden rounded-2xl shadow-md border border-gray-100 bg-[#F4F6FA]">
+                    <img
+                      src={viceChairman.image}
+                      alt={viceChairman.name}
+                      className="w-full h-[320px] sm:h-[350px] object-cover object-top group-hover:scale-102 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-gray-100 text-[11px] font-semibold text-[#102044] flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
+                    <span>{viceChairman.subtitle}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Vice Chairman Details Card */}
+              <div className="lg:col-span-8">
+                <div className="bg-[#F4F6FA] rounded-2xl p-6 sm:p-8 border border-gray-100/90 text-left shadow-2xs">
+                  <div className="w-10 h-1 bg-[#E83225] rounded-full mb-3.5" />
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#E83225] mb-1.5">
+                    Office of the Vice Chairman
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#102044] leading-snug">
+                    {viceChairman.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-medium text-gray-500 italic mt-1 mb-4">
+                    {viceChairman.title}
+                  </p>
+                  <p className="text-gray-600 text-sm leading-relaxed max-w-2xl mb-6 font-normal">
+                    {viceChairman.summary}
+                  </p>
+
+                  {onExploreLeadership && (
+                    <button
+                      onClick={onExploreLeadership}
+                      className="inline-flex items-center gap-2 bg-[#102044] hover:bg-[#193064] text-white font-medium text-xs sm:text-sm px-5 py-2.5 rounded-md transition-all duration-200 shadow-sm hover:shadow group"
+                    >
+                      <span>Executive Council</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

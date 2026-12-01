@@ -9,7 +9,11 @@ export default function Hero({ onExploreDepartments, onExploreProjects }) {
       alt: 'Nurudeen Obe Complex, Ejigbo LCDA - Secretariat Commissioning Ceremony',
       title: 'Nurudeen Obe Complex',
       subtitle: 'Ejigbo LCDA Secretariat Commissioning',
-      position: 'object-[center_top]'
+      position: 'object-[center_top]',
+      headingLine1: 'Building a Better',
+      headingLine2: 'Ejigbo Together.',
+      description:
+        'A more developed, peaceful and prosperous Ejigbo through good governance, quality services and sustainable community development.'
     },
     {
       id: 2,
@@ -17,7 +21,11 @@ export default function Hero({ onExploreDepartments, onExploreProjects }) {
       alt: 'Nurudeen Obe Complex, Ejigbo LCDA - Aerial Civic Assembly',
       title: 'Nurudeen Obe Complex',
       subtitle: 'Secretariat Headquarters Aerial View',
-      position: 'object-[center_top]'
+      position: 'object-[center_top]',
+      headingLine1: 'Serving Our People',
+      headingLine2: 'With Purpose & Vision.',
+      description:
+        'Delivering modern infrastructure, accessible healthcare, quality education, and inclusive economic growth across every ward in Ejigbo LCDA.'
     }
   ];
 
@@ -38,6 +46,8 @@ export default function Hero({ onExploreDepartments, onExploreProjects }) {
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
+
+  const activeSlide = slides[currentSlide];
 
   return (
     <section className="relative w-full overflow-hidden min-h-[480px] md:min-h-[540px] lg:min-h-[600px] flex items-center bg-[#091A3C]">
@@ -70,16 +80,19 @@ export default function Hero({ onExploreDepartments, onExploreProjects }) {
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-16 md:py-24 w-full">
         <div className="max-w-2xl text-left">
-          {/* Main Heading */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.15] tracking-tight mb-4 drop-shadow-sm font-['Poppins']">
-            Building a Better <br className="hidden sm:inline" />
-            <span className="text-white">Ejigbo Together.</span>
-          </h1>
+          {/* Animated Heading & Supporting Text synced with current slide */}
+          <div key={activeSlide.id} className="animate-in fade-in slide-in-from-bottom-2 duration-700">
+            {/* Main Heading */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.15] tracking-tight mb-4 drop-shadow-sm">
+              {activeSlide.headingLine1} <br className="hidden sm:inline" />
+              <span className="text-white">{activeSlide.headingLine2}</span>
+            </h1>
 
-          {/* Supporting Text */}
-          <p className="text-gray-100 text-sm sm:text-base md:text-lg font-normal mb-8 leading-relaxed max-w-xl drop-shadow">
-            A more developed, peaceful and prosperous Ejigbo through good governance, quality services and sustainable community development.
-          </p>
+            {/* Supporting Text */}
+            <p className="text-gray-100 text-sm sm:text-base md:text-lg font-normal mb-8 leading-relaxed max-w-xl drop-shadow min-h-[3.5rem] sm:min-h-[4rem]">
+              {activeSlide.description}
+            </p>
+          </div>
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
@@ -109,7 +122,7 @@ export default function Hero({ onExploreDepartments, onExploreProjects }) {
         {/* Caption badge */}
         <div className="hidden sm:flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full text-[11px] text-gray-200 border border-white/15">
           <span className="w-2 h-2 rounded-full bg-[#E83225] animate-pulse" />
-          <span>{slides[currentSlide].subtitle}</span>
+          <span>{activeSlide.subtitle}</span>
         </div>
 
         {/* Arrow Buttons */}
