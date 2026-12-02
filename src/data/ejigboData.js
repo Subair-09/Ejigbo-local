@@ -1,3 +1,5 @@
+import { departmentsPortalData } from './departmentsPortalData';
+
 export const councilInfo = {
   name: "Ejigbo Local Council Development Area",
   shortName: "Ejigbo LCDA",
@@ -566,170 +568,24 @@ export const demographicsStats = {
   ]
 };
 
-export const departmentsData = [
-  {
-    id: "administration",
-    name: "Administration",
-    shortDesc: "Overall management and coordination.",
-    tagline: "Executive stewardship & administrative excellence",
-    iconName: "Building2",
-    image: "/images/dept-admin.jpg",
-    head: "Ajagunna Olusegun Olumide",
-    title: "Director, Admin & HR / Council Manager",
-    responsibilities: [
-      "Inter-departmental coordination and secretariat administration",
-      "Human resources, career development, and staff welfare",
-      "Executive Council correspondence and official gazette management",
-      "Electoral support, ceremonial logistics, and community relations"
-    ],
-    contact: "admin@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 101)"
-  },
-  {
-    id: "finance",
-    name: "Finance",
-    shortDesc: "Revenue and expenditure management.",
-    tagline: "Prudent fiscal governance & revenue mobilization",
-    iconName: "CircleDollarSign",
-    image: "/images/dept-finance.jpg",
-    head: "Mr. Falaye T. O.",
-    title: "Council Treasurer / Director of Finance",
-    responsibilities: [
-      "Prudent budgeting, treasury operations, and expenditure control",
-      "Automated and transparent Internally Generated Revenue (IGR) collection",
-      "Statutory financial reporting and internal audit compliance",
-      "Rate assessment for business premises, signage, and trade licenses"
-    ],
-    contact: "finance@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 102)"
-  },
-  {
-    id: "agriculture",
-    name: "Agriculture",
-    shortDesc: "Agricultural development and support.",
-    tagline: "Food security & agribusiness empowerment",
-    iconName: "Sprout",
-    image: "/images/dept-agric.jpg",
-    head: "Mr. Abiodun O. M.",
-    title: "Director of Agriculture & Natural Resources",
-    responsibilities: [
-      "Empowerment programs for urban farmers, fish farmers, and poultry producers",
-      "Distribution of subsidized high-yield seedlings, fertilizers, and feeds",
-      "Veterinary health checks and modern abattoir hygiene inspections",
-      "Periodic Ejigbo Farmers' Food Market for subsidized commodities"
-    ],
-    contact: "agric@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 103)"
-  },
-  {
-    id: "community-development",
-    name: "Community Development",
-    shortDesc: "Community programmes and welfare.",
-    tagline: "Grassroots mobilization & social empowerment",
-    iconName: "Users",
-    image: "/images/dept-community.jpg",
-    head: "Mrs. Akinbola C. O.",
-    title: "Director of Community Development & Chieftaincy Affairs",
-    responsibilities: [
-      "Partnership with Community Development Associations (CDAs) and CDC",
-      "Vocational training programs for women, youth, and artisans",
-      "Support for traditional rulers, Baales, and community leaders",
-      "Social welfare cases, mediation, and elderly assistance programs"
-    ],
-    contact: "community@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 104)"
-  },
-  {
-    id: "planning-budgeting",
-    name: "Planning & Budgeting",
-    shortDesc: "Planning for a greater Ejigbo.",
-    tagline: "Strategic foresight & developmental economics",
-    iconName: "PieChart",
-    image: "/images/dept-planning.jpg",
-    head: "Mr. Sonde M. A.",
-    title: "Director of Budget, Planning & Statistics",
-    responsibilities: [
-      "Annual budget drafting with participatory citizens' input",
-      "Demographic data gathering and local socio-economic indicators",
-      "Monitoring and evaluation of municipal capital expenditure",
-      "Coordination with Lagos State Ministry of Economic Planning & Budget"
-    ],
-    contact: "planning@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 105)"
-  },
-  {
-    id: "primary-health-care",
-    name: "Primary Health Care",
-    shortDesc: "Quality healthcare for all.",
-    tagline: "Preventative, maternal & universal healthcare",
-    iconName: "HeartPulse",
-    image: "/images/dept-health.jpg",
-    head: "Dr. Eniola S. A.",
-    title: "Medical Officer of Health (MOH) / Director of PHC",
-    responsibilities: [
-      "Management of all Primary Health Centres (PHCs) across Ejigbo wards",
-      "National immunization days, polio campaigns, and child nutrition clinics",
-      "Antenatal, maternal delivery, and family planning services",
-      "Free community medical outreaches and hypertension/diabetes screenings"
-    ],
-    contact: "health@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 106)"
-  },
-  {
-    id: "town-planning",
-    name: "Town Planning",
-    shortDesc: "Orderly and sustainable development.",
-    tagline: "Master-planned urban regeneration & spatial order",
-    iconName: "DraftingCompass",
-    image: "/images/dept-town.jpg",
-    head: "Tpl. Fanunwa A. A.",
-    title: "Director of Town Planning & Physical Development",
-    responsibilities: [
-      "Building permit verification and compliance with Lagos State urban laws",
-      "Prevention of illegal structures on drainage right-of-ways and road setbacks",
-      "Street numbering and spatial property identification",
-      "Urban renewal mapping for high-density neighborhoods"
-    ],
-    contact: "townplanning@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 107)"
-  },
-  {
-    id: "environment-sanitation",
-    name: "Environment & Sanitation",
-    shortDesc: "A clean and healthy Ejigbo.",
-    tagline: "Ecological hygiene, waste control & greening",
-    iconName: "Leaf",
-    image: "/images/dept-env.jpg",
-    head: "San. Obajale O. E.",
-    title: "Director of Environmental Services & Sanitation",
-    responsibilities: [
-      "Monitoring PSP waste operators and neighborhood refuse evacuation",
-      "Enforcement of monthly environmental sanitation laws",
-      "Pest control, fumigation of markets, and public sanitary inspections",
-      "Greening, beautification of road medians, and tree planting"
-    ],
-    contact: "environment@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 108)"
-  },
-  {
-    id: "works",
-    name: "Works",
-    shortDesc: "Infrastructure and public works.",
-    tagline: "Robust civil engineering & municipal infrastructure",
-    iconName: "HardHat",
-    image: "/images/dept-works.jpg",
-    head: "Engr. Netunde M. O.",
-    title: "Council Engineer / Director of Works & Infrastructure",
-    responsibilities: [
-      "Construction and periodic asphalt resurfacing of council roads",
-      "Installation and maintenance of solar and electric street lights",
-      "Desilting and engineering of primary and secondary drainage channels",
-      "Maintenance of council secretariats, public halls, and community facilities"
-    ],
-    contact: "works@ejigbolcda.lagos.gov.ng",
-    phone: "+234 703 123 4567 (Ext 109)"
-  }
-];
+export const departmentsData = departmentsPortalData.map((dept) => ({
+  id: dept.id,
+  slug: dept.slug,
+  route: dept.route,
+  name: dept.name,
+  heroTitle: dept.heroTitle,
+  shortDesc: dept.shortDesc,
+  tagline: dept.tagline,
+  iconName: dept.iconName,
+  image: dept.heroImage,
+  heroImage: dept.heroImage,
+  head: dept.hod.name,
+  title: dept.hod.role,
+  responsibilities: dept.responsibilities,
+  contact: dept.hod.email,
+  phone: dept.hod.phone,
+  published: dept.published
+}));
 
 export const initialProjectsData = [
   {

@@ -29,8 +29,22 @@ import ProjectsView from './components/views/ProjectsView';
 import NewsView from './components/views/NewsView';
 import ContactView from './components/views/ContactView';
 
+// Complete Departments Portal Pages
+import {
+  Administration,
+  Finance,
+  Agriculture,
+  CommunityDevelopment,
+  PlanningBudgeting,
+  PrimaryHealthCare,
+  TownPlanning,
+  EnvironmentSanitation,
+  Works
+} from './pages/departments';
+
 // Initial Data
 import { initialProjectsData } from './data/ejigboData';
+import { getDepartmentBySlug } from './data/departmentsPortalData';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('home');
@@ -42,6 +56,7 @@ export default function App() {
   const [selectedNews, setSelectedNews] = useState(null);
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [reportModalType, setReportModalType] = useState('complaint');
+  const [reportTargetDept, setReportTargetDept] = useState(null);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [adminProjectModalOpen, setAdminProjectModalOpen] = useState(false);
   const [chairmanModalOpen, setChairmanModalOpen] = useState(false);
@@ -53,13 +68,36 @@ export default function App() {
     const handleLocation = () => {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
+      const combined = hash || path;
 
-      if (path.includes('executive-chairman') || hash.includes('executive-chairman')) {
+      if (combined.includes('executive-chairman')) {
         setCurrentView('about-executive');
-      } else if (path.includes('vision-mission') || hash.includes('vision-mission')) {
+      } else if (combined.includes('vision-mission')) {
         setCurrentView('about-vision');
-      } else if (path.includes('council-wards') || hash.includes('council-wards') || path.includes('demographics') || hash.includes('demographics')) {
+      } else if (combined.includes('council-wards') || combined.includes('demographics')) {
         setCurrentView('about-wards');
+      } else if (combined.includes('/departments/')) {
+        const rawSlug = combined.split('/departments/')[1].split(/[?#]/)[0].replace(/\/+$/, '');
+        const matched = getDepartmentBySlug(rawSlug);
+        if (matched) {
+          setCurrentView(`department:${matched.slug}`);
+        } else {
+          setCurrentView('departments');
+        }
+      } else if (combined === '#/departments' || combined === '/departments' || combined === '#/departments/' || combined === '/departments/') {
+        setCurrentView('departments');
+      } else if (combined === '#/projects' || combined === '/projects') {
+        setCurrentView('projects');
+      } else if (combined === '#/news' || combined === '/news') {
+        setCurrentView('news');
+      } else if (combined === '#/events' || combined === '/events') {
+        setCurrentView('events');
+      } else if (combined === '#/contact' || combined === '/contact') {
+        setCurrentView('contact');
+      } else if (combined === '#/vacancies' || combined === '/vacancies') {
+        setCurrentView('vacancies');
+      } else if (combined === '#/' || combined === '/' || combined === '') {
+        setCurrentView('home');
       }
     };
 
@@ -76,16 +114,37 @@ export default function App() {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // Optional friendly hash / history route mapping
     if (view === 'about-executive') {
       window.history.pushState({}, '', '#/about-us/executive-chairman-council');
     } else if (view === 'about-vision') {
       window.history.pushState({}, '', '#/about-us/vision-mission-values');
     } else if (view === 'about-wards') {
       window.history.pushState({}, '', '#/about-us/council-wards-demographics');
+    } else if (view === 'departments') {
+      window.history.pushState({}, '', '#/departments');
+    } else if (view.startsWith('department:')) {
+      const slug = view.replace('department:', '');
+      window.history.pushState({}, '', `#/departments/${slug}`);
+    } else if (['projects', 'news', 'events', 'contact', 'vacancies'].includes(view)) {
+      window.history.pushState({}, '', `#/${view}`);
     } else if (view === 'home') {
       window.history.pushState({}, '', '#/');
     }
+  };
+
+  const handleOpenDepartmentPage = (dept) => {
+    const slug = dept?.slug || dept?.id;
+    if (slug) {
+      handleNavigate(`department:${slug}`);
+    } else {
+      handleNavigate('departments');
+    }
+  };
+
+  const handleOpenDepartmentMessage = (dept) => {
+    setReportTargetDept(dept?.heroTitle || dept?.name || null);
+    setReportModalType('assistance');
+    setReportModalOpen(true);
   };
 
   // Scroll to section helper
@@ -113,11 +172,12 @@ export default function App() {
         currentView={currentView}
         setCurrentView={handleNavigate}
         onOpenReportModal={() => {
+          setReportTargetDept(null);
           setReportModalType('complaint');
           setReportModalOpen(true);
         }}
         onOpenSearchModal={() => setSearchModalOpen(true)}
-        onSelectDepartment={(dept) => setSelectedDepartment(dept)}
+        onSelectDepartment={handleOpenDepartmentPage}
         onSelectSection={scrollToSection}
       />
 
@@ -140,7 +200,7 @@ export default function App() {
 
             {/* DEPARTMENTS SECTION (3x3 Grid) */}
             <DepartmentsSection
-              onSelectDepartment={(dept) => setSelectedDepartment(dept)}
+              onSelectDepartment={handleOpenDepartmentPage}
             />
 
             {/* PROJECTS SHOWCASE (4 Cards with bottom overlay & red arrow) */}
@@ -193,8 +253,61 @@ export default function App() {
         )}
 
         {currentView === 'departments' && (
-          <DepartmentsView
-            onSelectDepartment={(dept) => setSelectedDepartment(dept)}
+          <DepartmentsView onNavigate={handleNavigate} />
+        )}
+
+        {currentView === 'department:administration' && (
+          <Administration
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:finance' && (
+          <Finance
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:agriculture' && (
+          <Agriculture
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:community-development' && (
+          <CommunityDevelopment
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:planning-budgeting' && (
+          <PlanningBudgeting
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:primary-health-care' && (
+          <PrimaryHealthCare
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:town-planning' && (
+          <TownPlanning
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:environment-sanitation' && (
+          <EnvironmentSanitation
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
+          />
+        )}
+        {currentView === 'department:works' && (
+          <Works
+            onNavigate={handleNavigate}
+            onOpenReportModal={handleOpenDepartmentMessage}
           />
         )}
 
@@ -291,14 +404,18 @@ export default function App() {
       <ReportIssueModal
         isOpen={reportModalOpen}
         initialType={reportModalType}
-        onClose={() => setReportModalOpen(false)}
+        targetDepartment={reportTargetDept}
+        onClose={() => {
+          setReportModalOpen(false);
+          setReportTargetDept(null);
+        }}
       />
 
       <SearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
         projects={projects}
-        onSelectDepartment={(dept) => setSelectedDepartment(dept)}
+        onSelectDepartment={handleOpenDepartmentPage}
         onSelectProject={(proj) => setSelectedProject(proj)}
         onSelectNews={(news) => setSelectedNews(news)}
       />

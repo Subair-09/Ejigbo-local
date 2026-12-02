@@ -197,36 +197,48 @@ export default function Navbar({
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                onClick={() => handleNavClick('departments', 'departments-section')}
-                className={`flex items-center gap-1 py-2 transition-colors ${
-                  currentView === 'departments'
+                onClick={() => handleNavClick('departments')}
+                className={`flex items-center gap-1 py-2 transition-colors relative ${
+                  currentView === 'departments' || currentView.startsWith('department:')
                     ? 'text-[#E83225] font-semibold'
                     : 'text-gray-700 hover:text-[#E83225]'
                 }`}
               >
                 <span>Departments</span>
                 <ChevronDown className="w-3.5 h-3.5" />
+                {(currentView === 'departments' || currentView.startsWith('department:')) && (
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#E83225]" />
+                )}
               </button>
 
               {activeDropdown === 'departments' && (
-                <div className="absolute top-full -left-20 w-[420px] bg-white rounded-lg shadow-xl border border-gray-100 p-3 z-50 grid grid-cols-2 gap-1 animate-in fade-in slide-in-from-top-1 duration-150">
-                  {departmentsData.map((dept) => (
-                    <button
-                      key={dept.id}
-                      onClick={() => {
-                        onSelectDepartment(dept);
-                        setActiveDropdown(null);
-                      }}
-                      className="text-left p-2 rounded hover:bg-[#F4F6FA] hover:text-[#E83225] text-gray-700 text-xs transition flex items-center gap-2"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E83225]" />
-                      <span className="truncate font-medium">{dept.name}</span>
-                    </button>
-                  ))}
+                <div className="absolute top-full -left-20 w-[440px] bg-white rounded-lg shadow-xl border border-gray-100 p-3 z-50 grid grid-cols-2 gap-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                  {departmentsData.map((dept) => {
+                    const isActiveDept = currentView === `department:${dept.slug || dept.id}`;
+                    return (
+                      <button
+                        key={dept.id}
+                        onClick={() => {
+                          onSelectDepartment(dept);
+                          setActiveDropdown(null);
+                        }}
+                        className={`text-left p-2 rounded text-xs transition flex items-center gap-2 ${
+                          isActiveDept
+                            ? 'bg-red-50 text-[#E83225] font-bold'
+                            : 'hover:bg-[#F4F6FA] hover:text-[#E83225] text-gray-700'
+                        }`}
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full ${isActiveDept ? 'bg-[#E83225]' : 'bg-[#102044]/50'}`} />
+                        <span className="truncate font-medium">{dept.name}</span>
+                      </button>
+                    );
+                  })}
                   <div className="col-span-2 pt-2 mt-1 border-t border-gray-100 flex justify-between items-center text-xs">
                     <button
-                      onClick={() => handleNavClick('departments', 'departments-section')}
-                      className="text-[#E83225] font-semibold hover:underline"
+                      onClick={() => handleNavClick('departments')}
+                      className={`font-semibold hover:underline ${
+                        currentView === 'departments' ? 'text-[#E83225]' : 'text-[#102044] hover:text-[#E83225]'
+                      }`}
                     >
                       View All 9 Departments →
                     </button>
@@ -394,12 +406,36 @@ export default function Navbar({
                   {currentView === 'about-wards' && <span className="w-1.5 h-1.5 rounded-full bg-[#E83225]" />}
                 </button>
               </div>
-              <button
-                onClick={() => handleNavClick('departments', 'departments-section')}
-                className="w-full text-left py-2.5 px-3 rounded-md font-medium text-gray-700 hover:bg-gray-50"
-              >
-                Departments (9)
-              </button>
+              <div className="py-1 border-b border-gray-100 mb-1 bg-gray-50/70 rounded-md">
+                <div className="flex items-center justify-between px-3 py-1">
+                  <span className="text-[10px] uppercase font-bold text-gray-400">Departments (9)</span>
+                  <button
+                    onClick={() => handleNavClick('departments')}
+                    className="text-[10px] font-bold text-[#E83225] hover:underline"
+                  >
+                    Directory →
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-1 px-2 pb-1.5">
+                  {departmentsData.map((dept) => {
+                    const isActiveDept = currentView === `department:${dept.slug || dept.id}`;
+                    return (
+                      <button
+                        key={dept.id}
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          onSelectDepartment(dept);
+                        }}
+                        className={`text-left py-1.5 px-2 text-[11px] font-semibold rounded truncate ${
+                          isActiveDept ? 'text-[#E83225] bg-red-50' : 'text-gray-700 hover:bg-gray-100'
+                        }`}
+                      >
+                        {dept.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <button
                 onClick={() => handleNavClick('projects', 'projects-section')}
                 className="w-full text-left py-2.5 px-3 rounded-md font-medium text-gray-700 hover:bg-gray-50"

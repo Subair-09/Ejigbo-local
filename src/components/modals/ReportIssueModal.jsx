@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
 import { X, Send, AlertTriangle, CheckCircle, FileText, MapPin, Phone, User, Mail, ShieldAlert } from 'lucide-react';
 
-export default function ReportIssueModal({ isOpen, onClose, initialType = 'complaint' }) {
+export default function ReportIssueModal({
+  isOpen,
+  onClose,
+  initialType = 'complaint',
+  targetDepartment = null
+}) {
   const [formType, setFormType] = useState(initialType);
   const [submittedTicket, setSubmittedTicket] = useState(null);
   const [formData, setFormData] = useState({
@@ -58,9 +63,17 @@ export default function ReportIssueModal({ isOpen, onClose, initialType = 'compl
             </div>
             <div>
               <h3 className="font-extrabold text-base text-white">
-                {formType === 'complaint' ? 'Citizen Grievance & Issue Portal' : 'Public Assistance Desk'}
+                {targetDepartment
+                  ? `Message: ${targetDepartment}`
+                  : formType === 'complaint'
+                    ? 'Citizen Grievance & Issue Portal'
+                    : 'Public Assistance Desk'}
               </h3>
-              <p className="text-gray-300 text-xs">Ejigbo LCDA Rapid Response System</p>
+              <p className="text-gray-300 text-xs">
+                {targetDepartment
+                  ? `Direct Departmental Desk — Ejigbo LCDA Secretariat`
+                  : 'Ejigbo LCDA Rapid Response System'}
+              </p>
             </div>
           </div>
           <button

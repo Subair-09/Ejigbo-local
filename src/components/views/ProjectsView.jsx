@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { ChevronRight, ArrowRight, CheckCircle, Clock, PlusCircle } from 'lucide-react';
+import { ChevronRight, ArrowRight, CheckCircle, Clock } from 'lucide-react';
 
 export default function ProjectsView({
   projects,
-  onSelectProject,
-  onOpenAdminProjectModal
+  onSelectProject
 }) {
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -31,22 +30,13 @@ export default function ProjectsView({
             <ChevronRight className="w-3 h-3" />
             <span className="text-[#E83225] font-semibold">Infrastructure Projects</span>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102044]">
-                Infrastructure & Capital Projects
-              </h1>
-              <p className="text-gray-500 text-sm mt-1">
-                Delivering sustainable infrastructure across all wards in Ejigbo LCDA.
-              </p>
-            </div>
-            <button
-              onClick={onOpenAdminProjectModal}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#E83225] hover:bg-[#c92419] px-4 py-2.5 rounded-lg shadow-sm transition"
-            >
-              <PlusCircle className="w-3.5 h-3.5" />
-              <span>Publish / Edit Project</span>
-            </button>
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102044]">
+              Infrastructure & Capital Projects
+            </h1>
+            <p className="text-gray-500 text-sm mt-1">
+              Delivering sustainable infrastructure across all wards in Ejigbo LCDA.
+            </p>
           </div>
         </div>
 

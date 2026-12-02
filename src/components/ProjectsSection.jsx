@@ -1,35 +1,21 @@
 import React from 'react';
-import { ArrowRight, PlusCircle, CheckCircle, Clock } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock } from 'lucide-react';
 
 export default function ProjectsSection({
   projects,
-  onSelectProject,
-  onOpenAdminProjectModal
+  onSelectProject
 }) {
   return (
     <section id="projects-section" className="py-16 md:py-20 bg-[#F4F6FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-          <div className="text-center sm:text-left">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102044] tracking-tight">
-              Our Projects
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-gray-500 font-normal">
-              Building infrastructure for a better Ejigbo.
-            </p>
-          </div>
-
-          {/* Admin Publish / Manage Projects Action */}
-          <div className="flex justify-center sm:justify-end">
-            <button
-              onClick={onOpenAdminProjectModal}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102044] bg-white hover:bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-lg shadow-2xs hover:shadow-xs transition"
-            >
-              <PlusCircle className="w-3.5 h-3.5 text-[#E83225]" />
-              <span>Admin: Manage / Add Project</span>
-            </button>
-          </div>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102044] tracking-tight">
+            Our Projects
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-gray-500 font-normal">
+            Building infrastructure for a better Ejigbo.
+          </p>
         </div>
 
         {/* 4 Project Cards Grid (4 columns on desktop, 2 on tablet, 1 on mobile) */}
