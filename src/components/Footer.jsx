@@ -30,11 +30,13 @@ export default function Footer({
           {/* COLUMN 1: Logo & Council Identity */}
           <div className="lg:col-span-1 text-left">
             <div className="flex items-center gap-3 mb-3.5">
-              <img
-                src="/crest.svg"
-                alt="Ejigbo LCDA Crest"
-                className="w-12 h-12 object-contain"
-              />
+              <div className="w-13 h-13 rounded-full bg-white/95 p-1 flex items-center justify-center shadow-sm flex-shrink-0">
+                <img
+                  src="/images/ejigbo-logo.png"
+                  alt="Ejigbo LCDA Logo"
+                  className="w-full h-full object-contain"
+                />
+              </div>
               <div>
                 <h4 className="text-white font-extrabold text-base tracking-tight leading-tight">
                   Ejigbo LCDA

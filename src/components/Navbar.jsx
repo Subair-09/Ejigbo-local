@@ -102,9 +102,9 @@ export default function Navbar({
             className="flex items-center gap-3 text-left group focus:outline-none"
           >
             <img
-              src="/crest.svg"
-              alt="Ejigbo LCDA Crest"
-              className="w-10 h-10 md:w-11 md:h-11 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
+              src="/images/ejigbo-logo.png"
+              alt="Ejigbo LCDA Logo"
+              className="w-11 h-11 md:w-12 md:h-12 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
             />
             <div>
               <div className="text-[#102044] font-extrabold text-lg md:text-xl tracking-tight leading-tight group-hover:text-[#E83225] transition-colors">
