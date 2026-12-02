@@ -305,41 +305,55 @@ export default function ExecutiveChairmanView({
         </div>
       </section>
 
-      {/* SECTION D: OUR COUNCILLORS (10 WARDS) */}
+      {/* SECTION D: OUR COUNCILLORS (LEGISLATIVE ARM) */}
       <section className="py-14 md:py-18 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="w-10 h-1 bg-[#E83225] rounded-full mx-auto mb-2.5" />
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102044]">
-              Our Councillors
+              Our Councillors (Legislators)
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
-              Representing our communities across Ejigbo LCDA.
+              Honourable members of the Ejigbo LCDA Legislative Council representing our wards.
             </p>
           </div>
 
-          {/* 5 columns x 2 rows on desktop */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+          {/* 6-column responsive grid aligned cleanly with Leadership cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
             {councillorsData.map((councillor) => (
               <div
                 key={councillor.id}
                 onClick={() => setSelectedOfficial(councillor)}
-                className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-2xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col text-center group hover:-translate-y-0.5"
+                className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-2xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col group hover:-translate-y-1"
               >
-                <div className="h-32 sm:h-36 w-full bg-gray-100 overflow-hidden">
+                <div className="aspect-[4/5] w-full bg-slate-100 overflow-hidden relative">
                   <img
                     src={councillor.image}
                     alt={councillor.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute top-2 left-2 bg-[#102044]/85 backdrop-blur-xs text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                    Legislative Council
+                  </div>
                 </div>
-                <div className="p-3">
-                  <h3 className="font-bold text-xs text-[#102044] group-hover:text-[#E83225] transition-colors truncate">
-                    {councillor.name}
-                  </h3>
-                  <p className="text-[11px] text-gray-500 font-medium mt-0.5">
-                    {councillor.ward}
-                  </p>
+
+                <div className="p-3.5 text-center flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-extrabold text-[#102044] group-hover:text-[#E83225] transition-colors leading-snug line-clamp-2 text-xs sm:text-sm">
+                      {councillor.name}
+                    </h3>
+                    <p className="text-[11px] font-bold text-[#E83225] mt-1 line-clamp-2">
+                      {councillor.role}
+                    </p>
+                    <p className="text-[10px] text-gray-500 font-medium line-clamp-1 mt-0.5">
+                      {councillor.wardName}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 pt-2 border-t border-gray-50 flex items-center justify-center gap-1 text-[10px] font-semibold text-gray-400 group-hover:text-[#102044] transition-colors">
+                    <span>View Profile</span>
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
                 </div>
               </div>
             ))}
